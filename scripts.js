@@ -1,19 +1,16 @@
-// =============================================
+
 //  CREDENCIALES DE LOGIN (usuario / contraseña)
-// =============================================
 const USERS = {
     "admin": "admin123",
     "usuario": "pass1234"
 };
 
-// =============================================
 //  LOGIN
-// =============================================
 document.getElementById('login-btn').addEventListener('click', function () {
     doLogin();
 });
 
-// También permite hacer login con Enter
+// Hacer login con Enter
 ['login-user', 'login-pass'].forEach(id => {
     document.getElementById(id).addEventListener('keydown', function (e) {
         if (e.key === 'Enter') doLogin();
@@ -36,9 +33,7 @@ function doLogin() {
     }
 }
 
-// =============================================
 //  LOGOUT
-// =============================================
 document.getElementById('logout-btn').addEventListener('click', function () {
     localStorage.removeItem('logged_user');
     document.getElementById('app-screen').style.display = 'none';
@@ -48,9 +43,7 @@ document.getElementById('logout-btn').addEventListener('click', function () {
     document.getElementById('login-error').style.display = 'none';
 });
 
-// =============================================
 //  AUTO-LOGIN si ya hay sesión
-// =============================================
 window.addEventListener('DOMContentLoaded', function () {
     const logged = localStorage.getItem('logged_user');
     if (logged && USERS[logged]) {
@@ -60,9 +53,7 @@ window.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-// =============================================
-//  TODO LIST (lógica original, adaptada)
-// =============================================
+//  TODO LIST
 let activityCount = 0;
 let pendingCount  = 0;
 let filter_value  = 'todos';
